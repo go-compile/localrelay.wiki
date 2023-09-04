@@ -28,30 +28,54 @@ You can either use your built in packaging system or use the following universal
 
 ### Universal Linux Guide
 ```
-# Download x64 bit localrelay
-wget -O ./localrelay https://github.com/go-compile/localrelay/releases/latest/download/localrelay_Linux_x86_64.tar.gz
+# Create tmp dir
+mkdir ./tmp
+# Download amd64 bit localrelay
+wget -O ./tmp/localrelay.tar.gz https://github.com/go-compile/localrelay/releases/latest/download/localrelay_Linux_x86_64.tar.gz
+
+# Extract archive
+tar -xvf ./tmp/localrelay.tar.gz -C ./tmp/
 
 # Give the binary executable permissions
-chmod +x ./localrelay
+chmod +x ./tmp/localrelay
 
 # Change the owner user and group to root
-sudo chown root:root ./localrelay
+sudo chown root:root ./tmp/localrelay
 
-sudo mv ./localrelay /usr/bin/
+sudo mv ./tmp/localrelay /usr/bin/
+
+# Clean up
+rm -rf ./tmp
+
+# Install as service
+sudo localrelay install
+sudo localrelay start
 ```
 
 ### Universal Arm64 Linux Guide
 ```
+# Create tmp dir
+mkdir ./tmp
 # Download arm64 bit localrelay
-wget -O ./localrelay https://github.com/go-compile/localrelay/releases/latest/download/localrelay_Linux_arm64.tar.gz
+wget -O ./tmp/localrelay.tar.gz https://github.com/go-compile/localrelay/releases/latest/download/localrelay_Linux_arm64.tar.gz
+
+# Extract archive
+tar -xvf ./tmp/localrelay.tar.gz -C ./tmp/
 
 # Give the binary executable permissions
-chmod +x ./localrelay
+chmod +x ./tmp/localrelay
 
 # Change the owner user and group to root
-sudo chown root:root ./localrelay
+sudo chown root:root ./tmp/localrelay
 
-sudo mv ./localrelay /usr/bin/
+sudo mv ./tmp/localrelay /usr/bin/
+
+# Clean up
+rm -rf ./tmp
+
+# Install as service
+sudo localrelay install
+sudo localrelay start
 ```
 
 ## Install On Android
@@ -59,8 +83,15 @@ sudo mv ./localrelay /usr/bin/
 1. Install [Termux](https://termux.dev) on your Android device.
 2. Execute the following:
 ```sh
+mkdir ./tmp
 # Download arm64 bit localrelay
-wget -O ./localrelay https://github.com/go-compile/localrelay/releases/latest/download/localrelay_Linux_arm64.tar.gz
+wget -O ./tmp/localrelay.tar.gz https://github.com/go-compile/localrelay/releases/latest/download/localrelay_Linux_arm64.tar.gz
+
+# Extract archive
+tar -xvf ./tmp/localrelay.tar.gz -C ./tmp/
+
+mv ./tmp/localrelay ./
+rm -rf ./tmp
 
 # Give the binary executable permissions
 chmod +x ./localrelay
