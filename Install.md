@@ -53,3 +53,37 @@ sudo chown root:root ./localrelay
 
 sudo mv ./localrelay /usr/bin/
 ```
+
+## Install On Android
+
+1. Install [Termux](https://termux.dev) on your Android device.
+2. Execute the following:
+```sh
+# Download arm64 bit localrelay
+wget -O ./localrelay https://github.com/go-compile/localrelay/releases/latest/download/localrelay_Linux_arm64.tar.gz
+
+# Give the binary executable permissions
+chmod +x ./localrelay
+
+# Create a location for your localrelay configs
+# Store all your relays in this folder.
+mkdir ./lr-config
+
+# verify execution
+./localrelay version
+```
+
+### Android Start At Boot
+1. Install [Termux:boot](https://f-droid.org/packages/com.termux.boot/) on your Android device.
+2. Open Termux and use either nano or vim to create:
+```
+~/.termux/boot/localrelay.sh
+```
+3. Write the following content to the above file:
+```sh
+./localrelay run ~/lr-config/*.toml
+```
+4. Make the shell script executable:
+```sh
+chmod +x ~/.termux/boot/localrelay.sh
+```
