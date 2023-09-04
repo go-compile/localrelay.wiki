@@ -9,7 +9,7 @@ A relay can be created in Localrelay which points to Bitwarden's API and routes 
 ### Failover For Self-Hosting Example
 If you self-host applications behind a firewall, you may want to access such applications whilst away from home. Furthermore, you may want your device to connect directly via the localnetwork when available, and connect via some proxy/relay service or overlay network when away from home.
 
-A highly secure and free way to set this up utilises Tor as a overlay network. Setup a Tor hidden-service on your server, expose your web-server (or other application) to the Tor network. Additionally, you may want to setup [Client Authentication Using Curve25519 Keys](https://community.torproject.org/onion-services/advanced/client-auth/) to secure access.
+A highly secure and free way to set this up utilises Tor as a overlay network. Setup a [Tor hidden-service](https://community.torproject.org/onion-services/setup/) on your server, expose your web-server (or other application) to the Tor network. Additionally, you may want to setup [Client Authentication Using Curve25519 Keys](https://community.torproject.org/onion-services/advanced/client-auth/) to secure access.
 
 #### Advantages of a Tor hidden service:
 - Retains high network security (good replacement for hosting a VPN)*
@@ -29,13 +29,13 @@ A highly secure and free way to set this up utilises Tor as a overlay network. S
 #### Hidden Service Alternatives
 Instead of using Tor hidden services as your failover, you could use one of the following, listed most advisable to least:
 
-1. Ngrok
-2. Localrelay on a public server (e.g. VPS)
-3. Cloudflared
-4. I2P
+1. [Ngrok](https://ngrok.com/)
+2. [Localrelay](https://github.com/go-compile/localrelay/releases) on a public server (e.g. VPS)
+3. [Cloudflared](https://github.com/cloudflare/cloudflared)
+4. [I2P](https://geti2p.net)
 5. Port forwarding but IP whitelisted
 6. Iptables, Nginx, Trafix proxy etc
-7. Lokinet (highly **unadvised** unless you are a network admin)*
+7. [Lokinet](https://lokinet.org/) (highly **unadvised** unless you are a network admin)*
 8. Port forwarding (exposed to anyone, **unadvised**)
 
 > **Lokinet (by Oxen labs) is a new anonymity overlay network, however, it lacks the ability to firewall incoming connections to your loki address, thus exposing your whole loopback address to the network.<br><br>It is therefore recommended to contain Lokinet to a container or VM, then enforce firewall rules manually.*
