@@ -16,3 +16,35 @@ It is highly recommended to **INSTALL THE MSI INSTALLER** instead of downloading
 [`localrelay.msi`](https://github.com/go-compile/localrelay/releases/latest/download/localrelay.msi)
 2. Execute the installer.
 3. Open a new terminal and run `localrelay start` or `localrelay restart`
+
+## Install On Linux
+
+You can either use your built in packaging system or use the following universal install guide.
+
+### Universal Linux Guide
+```
+# Download x64 bit localrelay
+wget -O ./localrelay https://github.com/go-compile/localrelay/releases/latest/download/localrelay_Linux_x86_64.tar.gz
+
+# Give the binary executable permissions
+chmod +x ./localrelay
+
+# Change the owner user and group to root
+sudo chown root:root ./localrelay
+
+sudo mv ./localrelay /usr/bin/
+```
+
+### Universal Arm64 Linux Guide
+```
+# Download arm64 bit localrelay
+wget -O ./localrelay https://github.com/go-compile/localrelay/releases/latest/download/localrelay_Linux_arm64.tar.gz
+
+# Give the binary executable permissions
+chmod +x ./localrelay
+
+# Change the owner user and group to root
+sudo chown root:root ./localrelay
+
+sudo mv ./localrelay /usr/bin/
+```
