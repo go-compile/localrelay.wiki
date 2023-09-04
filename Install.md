@@ -17,6 +17,11 @@ It is highly recommended to **INSTALL THE MSI INSTALLER** instead of downloading
 2. Execute the installer.
 3. Open a new terminal and run `localrelay start` or `localrelay restart`
 
+## Install Using Choco (Windows)
+```
+choco install localrelay
+```
+
 ## Install On Linux
 
 You can either use your built in packaging system or use the following universal install guide.
