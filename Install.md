@@ -132,8 +132,8 @@ services:
     container_name: localrelay
     image: gocompile/localrelay:latest
     hosts: 
-		- 8080:8080
-		- 80:80
+      - 8080:8080
+      - 80:80
     restart: unless-stopped
     volumes:
       - ./localrelay:/etc/localrelay:ro
