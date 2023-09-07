@@ -123,6 +123,22 @@ journalctl -u localrelayd
 journalctl -u localrelayd -f
 ```
 
+<div align="center">
+
+> localrelay status
+
+![Localrelay status](./images/service.status.png)
+
+</div>
+
+<div align="center">
+
+> localrelay monitor
+
+![Localrelay status](./images/monitor.png)
+
+</div>
+
 ## Relay Auto Start Location
 
 Windows: `C:\ProgramData\localrelay\`
