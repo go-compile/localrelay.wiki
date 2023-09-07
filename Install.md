@@ -118,3 +118,43 @@ mkdir ./lr-config
 ```sh
 chmod +x ~/.termux/boot/localrelay.sh
 ```
+
+## Docker Compose
+
+[View on Dockerhub](https://hub.docker.com/r/gocompile/localrelay). Supported arches: `amd64,arm64,arm/v7`. Compressed image size: `<3mb`. Super small light weight, low CPU, RAM and disk usage container perfect for low power devices.
+
+> docker-compose.yaml
+
+```yaml
+version: "3"
+services:
+  localrelay:
+    container_name: localrelay
+    image: gocompile/localrelay:latest
+    hosts: 
+		- 8080:8080
+		- 80:80
+    restart: unless-stopped
+    volumes:
+      - ./localrelay:/etc/localrelay:ro
+```
+
+**OR**
+
+```yaml
+version: "3"
+services:
+  localrelay:
+    container_name: localrelay
+    image: gocompile/localrelay:latest
+    network_mode: "host"
+    restart: unless-stopped
+    volumes:
+      - ./localrelay:/etc/localrelay:ro
+```
+
+```sh
+docker-compose up -d
+```
+
+Place your relay configs in ./localrelay/. The configs will be loaded when the relay starts.
